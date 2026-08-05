@@ -28,6 +28,15 @@ import { ScheduleModule } from '@nestjs/schedule';
           queue: 'backup_queue',
           queueOptions: { durable: true }
         }
+      },
+      {
+        name: 'RABBITMQ_V2_SERVICE',
+        transport: Transport.RMQ,
+        options: {
+          urls: [process.env.RABBITMQ_V2],
+          queue: 'log_queue',
+          queueOptions: { durable: true }
+        }
       }
     ]),
   ],

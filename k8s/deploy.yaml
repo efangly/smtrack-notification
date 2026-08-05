@@ -58,6 +58,11 @@ spec:
             configMapKeyRef:
               name: rabbitmq-config
               key: RABBITMQ
+        - name: RABBITMQ_V2
+          valueFrom:
+            configMapKeyRef:
+              name: rabbitmq-config
+              key: RABBITMQ_V2
         - name: INFLUXDB_URI
           valueFrom:
             configMapKeyRef:

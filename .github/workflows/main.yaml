@@ -10,7 +10,7 @@ jobs:
 
     runs-on: ubuntu-latest
     env:
-      IMAGE_NAME: siamatic/smtrack-insert-notification:1.0.6
+      IMAGE_NAME: siamatic/smtrack-insert-notification:1.0.7
     steps:
     - uses: actions/checkout@v4
     - name: Create service account key file
@@ -22,9 +22,9 @@ jobs:
     - name: Check if JSON files exist
       run: |
         if [ -f ./temp-alarm-firebase-adminsdk.json ] && [ -f ./sm-monitoring-firebase-adminsdk.json ]; then
-          echo "Both JSON files exist ✅"
+          echo "Both JSON files exist"
         else
-          echo "❌ One or both JSON files are missing"
+          echo "One or both JSON files are missing"
           exit 1
         fi
     - name: Login to docker hub

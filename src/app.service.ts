@@ -15,6 +15,7 @@ import { Probe } from './types/probe.type';
 export class AppService {
   constructor(
     @Inject('RABBITMQ_SERVICE') private readonly client: ClientProxy,
+    @Inject('RABBITMQ_V2_SERVICE') private readonly clientV2: ClientProxy,
     private readonly prisma: PrismaService,
     private readonly influxdb: InfluxdbService,
     private readonly firebase: FirebaseService,
@@ -56,6 +57,11 @@ export class AppService {
       status: notification.status,
       createAt: notification.createAt,
       updateAt: notification.updateAt
+    });
+    this.clientV2.emit('device-notification', {
+      serial: notification.serial,
+      message: notification.message,
+      detail: notification.detail
     });
     this.socket.emit('send_message', {
       device: notification.device.name,
