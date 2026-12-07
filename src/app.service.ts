@@ -26,6 +26,15 @@ export class AppService {
     message.createAt = dateFormat(new Date());
     message.updateAt = dateFormat(new Date());
     const notification = await this.prisma.notifications.create({ data: message, include: { device: true } });
+    // ส่งเข้า v2 ทันทีหลังบันทึก: ถ้าอยู่หลัง Influx/FCM แล้วขั้นนั้น throw v2 จะไม่ได้ข้อมูล
+    // sourceId + createAt ให้ v2 กันแจ้งเตือนซ้ำและเก็บเวลาที่เกิดจริง
+    this.clientV2.emit('device-notification', {
+      sourceId: notification.id,
+      serial: notification.serial,
+      message: notification.message,
+      detail: notification.detail,
+      createAt: notification.createAt
+    });
     const tags = { sn: message.serial, static: notification.device.staticName, hospital: notification.device.hospital, ward: notification.device.ward };
     const fields = { message: message.message };
     await this.influxdb.writeData('notification', fields, tags);
@@ -57,11 +66,6 @@ export class AppService {
       status: notification.status,
       createAt: notification.createAt,
       updateAt: notification.updateAt
-    });
-    this.clientV2.emit('device-notification', {
-      serial: notification.serial,
-      message: notification.message,
-      detail: notification.detail
     });
     this.socket.emit('send_message', {
       device: notification.device.name,
