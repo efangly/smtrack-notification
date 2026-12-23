@@ -21,7 +21,7 @@ spec:
           secretName: firebase-adminsdk
       containers:
       - name: insert-notification
-        image: siamatic/smtrack-insert-notification:1.0.9
+        image: siamatic/smtrack-insert-notification:1.0.10
         readinessProbe:
           httpGet:
             path: /health
