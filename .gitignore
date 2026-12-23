@@ -56,3 +56,6 @@ pids
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 temp-alarm-firebase-adminsdk.json
 sm-monitoring-firebase-adminsdk.json
+
+# k8s secret with Firebase keys
+k8s/firebase-secret.yaml

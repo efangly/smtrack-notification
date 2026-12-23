@@ -15,6 +15,10 @@ spec:
     spec:
       nodeSelector:
         kubernetes.io/hostname: siamatic
+      volumes:
+      - name: firebase-adminsdk
+        secret:
+          secretName: firebase-adminsdk
       containers:
       - name: insert-notification
         image: siamatic/smtrack-insert-notification:1.0.9
@@ -35,6 +39,15 @@ spec:
           periodSeconds: 30
           timeoutSeconds: 15
           failureThreshold: 5
+        volumeMounts:
+        - name: firebase-adminsdk
+          mountPath: /app/temp-alarm-firebase-adminsdk.json
+          subPath: temp-alarm-firebase-adminsdk.json
+          readOnly: true
+        - name: firebase-adminsdk
+          mountPath: /app/sm-monitoring-firebase-adminsdk.json
+          subPath: sm-monitoring-firebase-adminsdk.json
+          readOnly: true
         resources:
           requests:
             memory: 256Mi
