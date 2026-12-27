@@ -10,21 +10,18 @@ jobs:
 
     runs-on: ubuntu-latest
     env:
-      IMAGE_NAME: siamatic/smtrack-insert-notification:1.0.10
+      IMAGE_NAME: siamatic/smtrack-insert-notification:1.0.11
     steps:
     - uses: actions/checkout@v4
     - name: Create service account key file
       run: |
-        echo "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" | base64 -d > ./temp-alarm-firebase-adminsdk.json
-    - name: Create service account key file 2
-      run: |
         echo "${{ secrets.FIREBASE_SERVICE_ACCOUNT_2 }}" | base64 -d > ./sm-monitoring-firebase-adminsdk.json
-    - name: Check if JSON files exist
+    - name: Check if JSON file exists
       run: |
-        if [ -f ./temp-alarm-firebase-adminsdk.json ] && [ -f ./sm-monitoring-firebase-adminsdk.json ]; then
-          echo "Both JSON files exist"
+        if [ -f ./sm-monitoring-firebase-adminsdk.json ]; then
+          echo "JSON file exists"
         else
-          echo "One or both JSON files are missing"
+          echo "JSON file is missing"
           exit 1
         fi
     - name: Login to docker hub

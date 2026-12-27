@@ -41,10 +41,6 @@ spec:
           failureThreshold: 5
         volumeMounts:
         - name: firebase-adminsdk
-          mountPath: /app/temp-alarm-firebase-adminsdk.json
-          subPath: temp-alarm-firebase-adminsdk.json
-          readOnly: true
-        - name: firebase-adminsdk
           mountPath: /app/sm-monitoring-firebase-adminsdk.json
           subPath: sm-monitoring-firebase-adminsdk.json
           readOnly: true

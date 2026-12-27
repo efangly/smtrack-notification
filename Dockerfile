@@ -6,8 +6,6 @@ WORKDIR /app
 
 COPY package*.json ./
 
-COPY temp-alarm-firebase-adminsdk.json ./
-
 COPY sm-monitoring-firebase-adminsdk.json ./
 
 RUN npm install
@@ -25,8 +23,6 @@ WORKDIR /app
 RUN apk add --no-cache openssl
 
 COPY --from=build /app/package*.json ./
-
-COPY --from=build /app/temp-alarm-firebase-adminsdk.json ./
 
 COPY --from=build /app/sm-monitoring-firebase-adminsdk.json ./
 

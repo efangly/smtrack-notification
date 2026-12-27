@@ -1,12 +1,12 @@
 import { Injectable, Inject } from '@nestjs/common';
-import { FCM_LEGACY, FCM_NEW } from './firebase.providers';
+import { FCM_NEW } from './firebase.providers';
 import { App } from 'firebase-admin/app';
 import { getMessaging, Message } from "firebase-admin/messaging";
 import { JsonLogger } from '../logger';
 
 @Injectable()
 export class FirebaseService {
-  constructor(@Inject(FCM_LEGACY) private readonly legacyApp: App, @Inject(FCM_NEW) private readonly newApp: App) {}
+  constructor(@Inject(FCM_NEW) private readonly newApp: App) {}
   private readonly logger = new JsonLogger();
 
   async pushNotification(topic: string, title: string, detail: string) {
@@ -33,7 +33,6 @@ export class FirebaseService {
         },
         topic: topic
       };
-      await getMessaging(this.legacyApp).send(message);
       await getMessaging(this.newApp).send(message);
     } catch (error) {
       this.logger.error(error);
